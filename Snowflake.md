@@ -1,14 +1,17 @@
-# Snowflake
+# SnowflakeClient
 
 Hound's API is dependent on the fact that each database entry has a unique, and _roughly_ time-sortable filename.
 
 The SnowflakeClient is based on [Twitter's Snowflake system](https://github.com/twitter-archive/snowflake/tree/snowflake-2010). Snowflakes allow for safe concurrent access, since no two records will ever have the same name (preventing accidental overwrites) and saves time by allowing Hound to sort records by filename.
 
+**Note:** The preferred way to construct a new `SnowflakeClient` is via `hound.getclient()`
+
 ## API
 
 * hound.snowflake.SnowflakeClient(_name_): _(Constructor)_
 
-    Constructs a new SnowflakeClient. The name is not important, but is used to help the user distinguish between multiple clients.
+    Constructs a new SnowflakeClient. The name is not important, but is used to help the user distinguish between multiple clients. The preferred way to construct a new `SnowflakeClient` is via `hound.getclient()`
+
 * hound.snowflake.SnowflakeClient(): _(Call operator)_
 * hound.snowflake.SnowflakeClient.snowflake():
 
